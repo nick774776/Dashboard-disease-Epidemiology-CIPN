@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>CIPN Epidemiology Dashboard · Global Burden 2025</title>
+<link rel="icon" type="image/webp" href="favicon.webp">
+<link rel="shortcut icon" type="image/webp" href="favicon.webp">
+<link rel="apple-touch-icon" href="favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -35,7 +38,68 @@
   --font-mono: 'DM Mono', monospace;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ── CUSTOM ANIMATED CURSOR ── */
+* {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(232,69,69,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.2s ease;
+  animation: cursorPulse 2s ease-in-out infinite;
+}
+
+@keyframes cursorPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.1; }
+}
+
+/* cursor hover states */
+.cursor.hover {
+  transform: scale(1.5);
+  background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+}
+
+.cursor-glow.hover {
+  transform: scale(1.8);
+  background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+}
+
+/* hide cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  * { cursor: auto !important; }
+  .cursor, .cursor-trail, .cursor-glow { display: none; }
+}
 
 html { scroll-behavior: smooth; }
 
@@ -732,6 +796,15 @@ footer span { color: var(--accent); }
 </head>
 <body>
 
+<!-- CUSTOM CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-glow"></div>
+<div class="cursor-trail" id="trail1"></div>
+<div class="cursor-trail" id="trail2"></div>
+<div class="cursor-trail" id="trail3"></div>
+<div class="cursor-trail" id="trail4"></div>
+<div class="cursor-trail" id="trail5"></div>
+
 <!-- NAV -->
 <nav>
   <div class="nav-brand">
@@ -744,7 +817,6 @@ footer span { color: var(--accent); }
     <li><a href="#stratified">Stratified</a></li>
     <li><a href="#risk">Risk Factors</a></li>
     <li><a href="#burden">Burden</a></li>
-    <li><a href="#tables">Tables</a></li>
     <li><a href="#references">References</a></li>
   </ul>
   <span class="nav-badge">Data through 2025</span>
@@ -758,7 +830,7 @@ footer span { color: var(--accent); }
   <div class="hero-bg-grid"></div>
   <div class="hero-glow"></div>
   <img class="hero-img" src="Screenshot 2026-04-18 231622.png" alt="Dashboard screenshot" />
-  <p class="hero-eyebrow">Global Epidemiology · Oncology Research · 2025 Update</p>
+  <p class="hero-eyebrow">Neuropathy Research and CIPN disease Prevalence</p>
   <h1>Nikhil Kumar</h1>
   <p class="hero-registration">Registration number: 25PCM4323</p>
   <p class="hero-guidance"><strong>Under the Guidance of:<br>Dr. Ashutosh Kumar</strong></p>
@@ -834,11 +906,6 @@ footer span { color: var(--accent); }
 
 <!-- SECTION 2: TIME COURSE -->
 <section class="section fade-in" id="timecourse">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <h2 class="section-title">Time-Course Epidemiology</h2>
-    <div class="section-line"></div>
-  </div>
 
   <div class="card fade-in" style="padding:0;overflow:hidden;">
     <img src="WhatsApp_timecourse.jpeg" alt="CIPN Time-Course Epidemiology — meta-analytic pooled estimates with 95% CI" style="width:100%;display:block;border-radius:12px;" />
@@ -1018,83 +1085,6 @@ footer span { color: var(--accent); }
     <div class="card fade-in" style="border-color:rgba(59,130,246,0.3)">
       <div style="font-family:var(--font-mono);font-size:10px;color:var(--blue2);margin-bottom:0.5rem;letter-spacing:0.06em">PSYCHOLOGICAL</div>
       <div class="card-title">CIPN is independently associated with depression, anxiety, insomnia, reduced physical wellbeing, and impaired fine motor function, compounding cancer survivorship burden.</div>
-    </div>
-  </div>
-</section>
-
-<hr class="page-divider"/>
-
-<!-- SECTION 6: DATA TABLES -->
-<section class="section fade-in" id="tables">
-  <div class="section-header">
-    <span class="section-num">06</span>
-    <h2 class="section-title">Data Tables</h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="table-container">
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="showTab('tab1',this)">Table 1: Incidence by Study</button>
-      <button class="tab-btn" onclick="showTab('tab2',this)">Table 2: Drug-wise CIPN Rates</button>
-      <button class="tab-btn" onclick="showTab('tab3',this)">Table 3: Risk Factors</button>
-    </div>
-
-    <div id="tab1" class="tab-panel active">
-      <table>
-        <thead>
-          <tr><th>Study</th><th>Year</th><th>Design</th><th>n</th><th>CIPN Prevalence / Incidence</th><th>Timepoint</th><th>Quality</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Seretny et al. (SR/MA)</td><td>2014</td><td>Meta-analysis</td><td>4,179</td><td>68.1% (57.7–78.4%)</td><td>1 month</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>Seretny et al. (SR/MA)</td><td>2014</td><td>Meta-analysis</td><td>4,179</td><td>60.0% (36.4–81.6%)</td><td>3 months</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>Seretny et al. (SR/MA)</td><td>2014</td><td>Meta-analysis</td><td>4,179</td><td>30.0% (6.4–53.5%)</td><td>≥6 months</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>Rahmanian et al. (MA)</td><td>2024</td><td>SR + Meta-analysis</td><td>33,667</td><td>51.9% (45.0–58.7%)</td><td>Overall pooled</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>D'Souza et al. (MA)</td><td>2025</td><td>SR + Meta-analysis</td><td>13,635</td><td>47.8% (37.5–58.1%)</td><td>Chronic ≥3 months</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>MiroCIP Registry (Japan)</td><td>2025</td><td>Prospective cohort</td><td>NR</td><td>72.8 per 100 PY</td><td>12 months</td><td><span class="pill pill-high">High</span></td></tr>
-          <tr><td>Maksten et al. (NOVIT)</td><td>2025</td><td>Prospective cohort</td><td>23</td><td>47.8%</td><td>During + post-tx</td><td><span class="pill pill-mod">Moderate</span></td></tr>
-          <tr><td>Baltussen et al. (JAMA NO)</td><td>2023</td><td>Cohort (older adults)</td><td>NR</td><td>Elevated vs younger</td><td>During tx</td><td><span class="pill pill-high">High</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div id="tab2" class="tab-panel">
-      <table>
-        <thead>
-          <tr><th>Agent / Class</th><th>CIPN Rate (any grade)</th><th>Grade ≥2 Rate</th><th>Primary Cancer</th><th>Neuropathy Type</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Ixabepilone (epothilone)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:95%;background:#e84545"></div></div>95.2%</div></td><td>~40–50%</td><td>Breast cancer</td><td>Sensory (severe)</td></tr>
-          <tr><td>Cisplatin (platinum)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:70%;background:#f59e0b"></div></div>~70%</div></td><td>~30%</td><td>Testicular, lung</td><td>Sensory; coasting</td></tr>
-          <tr><td>Oxaliplatin (platinum)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:64%;background:#f59e0b"></div></div>58–70%</div></td><td>15–43% (dose reduction)</td><td>Colorectal</td><td>Sensory + cold allodynia</td></tr>
-          <tr><td>Docetaxel (taxane)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:51%;background:#3b82f6"></div></div>50.5%</div></td><td>~5%</td><td>Breast, prostate</td><td>Less neurotoxic than paclitaxel</td></tr>
-          <tr><td>Paclitaxel (taxane)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:49%;background:#3b82f6"></div></div>48.9%</div></td><td>~16% dose-limiting</td><td>Breast, ovarian</td><td>Sensory + motor (severe)</td></tr>
-          <tr><td>Thalidomide (IMiD)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:55%;background:#8b5cf6"></div></div>40–70%</div></td><td>~25%</td><td>Multiple myeloma</td><td>Sensory; cumulative</td></tr>
-          <tr><td>Bortezomib (proteasome inhib.)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:41%;background:#14b8a6"></div></div>41–44%</div></td><td>18% gr.≥2; 4% gr.≥3</td><td>Multiple myeloma</td><td>Painful sensory</td></tr>
-          <tr><td>Vincristine (vinca alkaloid)</td><td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:40%;background:#22c55e"></div></div>35–45%</div></td><td>~20%</td><td>Lymphoma, ALL</td><td>Sensory+motor; autonomic</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div id="tab3" class="tab-panel">
-      <table>
-        <thead>
-          <tr><th>Risk Factor</th><th>Effect Size</th><th>95% CI</th><th>Evidence Level</th><th>Drug Class</th><th>Source</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Diabetes mellitus (overall)</td><td>OR = 1.60</td><td>1.38–1.85</td><td><span class="pill pill-high">High (MA)</span></td><td>All classes</td><td>Gu et al. 2021</td></tr>
-          <tr><td>Diabetes mellitus (taxane)</td><td>OR = 1.47</td><td>1.11–1.93</td><td><span class="pill pill-high">High (MA)</span></td><td>Taxane</td><td>Gu et al. 2021</td></tr>
-          <tr><td>Older age</td><td>β = 0.088</td><td>0.053–0.122</td><td><span class="pill pill-high">High (cohort)</span></td><td>Platinum, taxane</td><td>Timmins et al. 2021</td></tr>
-          <tr><td>Female sex</td><td>β = −1.08</td><td>−1.76–−0.16</td><td><span class="pill pill-mod">Moderate</span></td><td>Platinum, taxane</td><td>Timmins et al. 2021</td></tr>
-          <tr><td>Higher BMI / obesity</td><td>β = 0.08</td><td>0.02–0.12</td><td><span class="pill pill-mod">Moderate (SR)</span></td><td>Platinum, taxane</td><td>Timmins et al. 2021</td></tr>
-          <tr><td>Low pretreatment hemoglobin</td><td>β = −0.47</td><td>−0.73–−0.21</td><td><span class="pill pill-mod">Moderate (cohort)</span></td><td>Paclitaxel, oxaliplatin</td><td>Timmins et al. 2021</td></tr>
-          <tr><td>Pre-existing neuropathy</td><td>Elevated (NR)</td><td>NR</td><td><span class="pill pill-mod">Moderate (SR)</span></td><td>All classes</td><td>Seretny et al. 2014</td></tr>
-          <tr><td>Cumulative chemotherapy dose</td><td>Dose-dependent</td><td>NR</td><td><span class="pill pill-high">High (SR/RCT)</span></td><td>All neurotoxic agents</td><td>Multiple</td></tr>
-          <tr><td>Low physical activity</td><td>Elevated (NR)</td><td>NR</td><td><span class="pill pill-mod">Moderate (SR)</span></td><td>Taxane, platinum</td><td>Hershman et al.</td></tr>
-          <tr><td>Large waist circumference</td><td>β = 0.030</td><td>0.001–0.059</td><td><span class="pill pill-mod">Moderate</span></td><td>Taxane</td><td>Cohort</td></tr>
-          <tr><td>Abnormal creatinine clearance</td><td>Elevated</td><td>NR</td><td><span class="pill pill-low">Low</span></td><td>Platinum</td><td>Seretny et al. 2014</td></tr>
-          <tr><td>Smoking history</td><td>Elevated</td><td>NR</td><td><span class="pill pill-low">Low</span></td><td>Multiple</td><td>Seretny et al. 2014</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -1306,9 +1296,67 @@ document.querySelectorAll('.kpi').forEach(card => {
     card.style.background = '';
   });
 });
+
+// ── CUSTOM ANIMATED CURSOR
+const cursor = document.querySelector('.cursor');
+const cursorGlow = document.querySelector('.cursor-glow');
+const trails = document.querySelectorAll('.cursor-trail');
+
+let mouseX = 0, mouseY = 0;
+let trailPositions = Array(5).fill().map(() => ({ x: 0, y: 0 }));
+
+// mouse tracking
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+// cursor animation loop
+function animateCursor() {
+  // main cursor
+  cursor.style.left = mouseX - 10 + 'px';
+  cursor.style.top = mouseY - 10 + 'px';
+  
+  // glow follows with slight delay
+  cursorGlow.style.left = mouseX - 20 + 'px';
+  cursorGlow.style.top = mouseY - 20 + 'px';
+  
+  // trailing particles with staggered delay
+  trailPositions.forEach((pos, i) => {
+    const delay = (i + 1) * 0.1;
+    pos.x += (mouseX - pos.x) * (0.3 - delay);
+    pos.y += (mouseY - pos.y) * (0.3 - delay);
+    
+    trails[i].style.left = pos.x - 3 + 'px';
+    trails[i].style.top = pos.y - 3 + 'px';
+    trails[i].style.opacity = 0.8 - (i * 0.15);
+    trails[i].style.transform = `scale(${1 - (i * 0.15)})`;
+  });
+  
+  requestAnimationFrame(animateCursor);
+}
+
+// hover effects
+document.addEventListener('mouseenter', e => {
+  if (e.target.matches('a, button, .kpi, .card, .nav-links a, .tab-btn')) {
+    cursor.classList.add('hover');
+    cursorGlow.classList.add('hover');
+  }
+}, true);
+
+document.addEventListener('mouseleave', e => {
+  if (e.target.matches('a, button, .kpi, .card, .nav-links a, .tab-btn')) {
+    cursor.classList.remove('hover');
+    cursorGlow.classList.remove('hover');
+  }
+}, true);
+
+// start cursor animation
+animateCursor();
 </script>
 </body>
 </html>
+
 
 
 
